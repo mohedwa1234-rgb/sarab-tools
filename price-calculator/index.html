@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>حاسبة تجارب الأسعار | سراب وسند</title>
+<style>
+:root{color-scheme:light;--sand:#f4efec;--ink:#251f21;--muted:#585254;--known:#266353;--line:#e1ddda;--teal:#164a40;--warn:#a3202b;font:16px/1.65 system-ui,sans-serif;background:var(--sand);color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;padding:18px 12px 36px}main{max-width:1100px;margin:auto;padding:clamp(14px,4vw,36px);border-radius:20px;background:#fff;box-shadow:0 3px 24px #251f210c}header{padding-block-end:15px;border-block-end:1px solid var(--line);margin-block-end:20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,5vw,39px);line-height:1.25;margin-block:4px 9px}h2{font-size:21px}h3{font-size:17px}.eyebrow{font-size:13px;font-weight:650;color:var(--known)}.sub,.hint,.meta,.unknown{color:var(--muted)}.sub{max-width:74ch}.hint,.meta{font-size:14px}.bar,.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bar{margin-block:10px 6px}.bar label,legend{font-weight:650}.bar label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.buttons{margin-block:14px}.cards{margin-block:15px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}fieldset,article{min-inline-size:0;margin:0;border:1px solid var(--line);border-radius:11px;padding:12px}legend{padding-inline:7px}fieldset h3{font-size:14px;padding-block:2px;color:var(--known)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:4px 11px}.fields:last-child{margin-block-end:0}.field{display:flex;flex-direction:column;gap:3px;min-inline-size:0;font-size:14px}.field input,button,select{font:inherit;min-height:44px;border:1px solid #9b918d;border-radius:6px;background:white;color:var(--ink)}.field input{inline-size:100%;padding:6px 7px;font-variant-numeric:tabular-nums}.field input::placeholder{color:#706968;font-size:13px;text-align:end}.field input[aria-invalid=true]{border-color:var(--warn);outline:1px solid var(--warn)}button,select{padding:6px 12px}button{cursor:pointer}button:disabled,select:disabled{cursor:default;color:#615a57;background:#f4efec}button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:650}:focus-visible{outline:3px solid #26745e;outline-offset:2px}button:hover:not(:disabled):not(.primary){background:var(--sand)}details{margin-block:10px;padding-block:4px;font-size:14px}summary{cursor:pointer;min-height:44px;display:list-item;padding-block:7px;width:fit-content}details p{max-width:76ch;padding-block-end:5px}.error{border-radius:8px;padding:10px 12px;background:#fff0f0;color:#821923}.error ul{margin:3px 0;padding-inline-start:24px}.error h2{font-size:17px}.results{border-block-start:1px solid var(--line);padding-block-start:18px;margin-block-start:15px}.results h2:focus{outline-offset:4px}.result-badge{grid-column:1/-1}article{background:#fff}article .net{padding:6px 9px;background:#eaf3ef;border-radius:6px;margin-block:7px;font-weight:650;color:#154b3d}dl{margin:9px 0 0}dl div,.net{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 10px}dl div{padding:4px 0;border-block-end:1px solid var(--line);font-size:14px}dd{margin:0}bdi{font-variant-numeric:tabular-nums}.message{min-height:1.55em;margin-block:7px}footer{font-size:13px;color:var(--muted);padding-block-start:12px;border-block-start:1px solid var(--line);margin-block-start:15px}[hidden]{display:none!important}
+@media(max-width:690px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:360px){article,fieldset{padding-inline:8px}.fields{column-gap:6px}.fields.money{grid-template-columns:minmax(0,1fr)}.field input{padding-inline:4px}}
+</style>
+</head>
+<body><main>
+<header><p class="eyebrow">سراب وسند · أداة محلية · 1.0</p><h1>حاسبة تجارب الأسعار</h1><p class="sub">قارن بدائل السعر من أرقام السجل المجمّعة لنفس الفترة. الرد والموافقة لا يعنيان أن المبلغ وصل.</p></header>
+<noscript><p class="error">الحاسبة تحتاج إلى JavaScript لتعمل محلياً. لم تُحسب أي نتيجة.</p></noscript>
+<form id="form" autocomplete="off" novalidate>
+<h2>١. أدخل الأرقام</h2>
+<div class="bar"><label for="currency">عملة المقارنة <select id="currency" dir="rtl"><option value="">اختر العملة</option><option value="USD">دولار أمريكي (USD)</option><option value="JOD">دينار أردني (JOD)</option><option value="ILS">شيكل (ILS)</option></select></label></div>
+<p class="hint" id="currency-note">عملة واحدة، بدون تحويل. اخترها قبل إدخال المبالغ. تغيير العملة يتطلب مسح المبالغ.</p>
+<details><summary>كيف أعدّ الأرقام؟</summary>
+<p>اترك المجهول فارغاً. أدخل صفراً فقط إذا قست الرقم وكان صفراً. استخدم نفس الفترة ونفس تعريف العد لكل البدائل.</p>
+<p>المرسل والردود والعروض والموافقات: أعداد جهات فريدة لنفس مجموعة الإرسال، لا عدد الرسائل. العرض يمكن أن يسبق الرد؛ احسب الموافقات المثبتة على عروض السعر فقط. نسبة الردود = الجهات التي ردّت ÷ الجهات التي أُرسل إليها.</p>
+<p>اكتب إجمالي ما استقر وقُبض فعلاً قبل خصم الرسوم والمرتجعات. لا تدخل وعداً بالدفع أو مبلغاً ما زال محجوزاً. احسب الرسوم والردّيات مرة واحدة ولنفس الفترة. قد يكون الصافي سالباً، مثلاً عند ردّ مبلغ قُبض في فترة سابقة.</p>
+<p>السقف مليون لكل عدد. سقف كل مبلغ <bdi>999,999,999,999.99</bdi> بعملة المقارنة، بمنزلتين للدولار والشيكل وثلاث للدينار (حدّه <bdi>999,999,999,999.990</bdi>). اكتب الأرقام بلا فواصل آلاف؛ تقبل النقطة <bdi>.</bdi> أو العلامة <bdi>٫</bdi> للفاصلة العشرية.</p>
+</details>
+<p class="meta">الخانة الفارغة = غير مقاسة. الصفر = رقم مقاس.</p><p class="eyebrow" id="demo-label" hidden>أرقام خيالية. امسح النموذج قبل إدخال أرقام السجل.</p>
+<div id="variants" class="cards"></div>
+<div class="buttons"><button type="button" id="add">أضف بديلاً</button><button type="button" id="remove">احذف آخر بديل</button><button type="button" id="demo">مثال خيالي</button><button type="button" id="clear">امسح النموذج</button><button class="primary" type="submit" id="calculate">احسب المقارنة</button></div>
+<p id="status" role="status" class="message hint"></p>
+<div id="errors" class="error" role="alert" hidden></div>
+</form>
+<section class="results" id="results" aria-labelledby="result-title" hidden><h2 id="result-title" tabindex="-1">٢. نتيجة المقارنة</h2><p class="hint">الصافي = القبض الفعلي الإجمالي − الرسوم − المبالغ المرتجعة. اختلاف العيّنات والفترات لا يثبت أفضلية السعر.</p><div id="result-cards" class="cards"></div></section>
+<footer>لا يُحفظ أو يُرسل شيء من هذه الصفحة. هذه الحاسبة لا تفتح السجل ولا تعدّله.</footer>
+</main>
+<script>
+/* CORE:BEGIN */
+const MarketMath = (() => {
+  'use strict';
+  const precision = Object.freeze({ USD: 2, JOD: 3, ILS: 2 });
+  const countFields = ['sent','replied','quoted','accepted'];
+  const moneyFields = ['price','gross','fees','refund'];
+  const labels = Object.freeze({sent:'الجهات التي أُرسل إليها',replied:'الجهات التي ردّت',quoted:'جهات تلقّت عرض سعر',accepted:'موافقات مثبتة',price:'سعر البديل (اختياري)',gross:'القبض الفعلي الإجمالي',fees:'الرسوم المدفوعة',refund:'المبالغ المرتجعة',net:'صافي القبض',rate:'نسبة الردود'});
+  const hasInput = s => s.length > 32 || s.trim() !== '';
+  const validCurrency = c => Object.hasOwn(precision,c);
+  const normalize = raw => raw.trim().replace(/[٠-٩۰-۹]/g, c=>String(c.charCodeAt(0)-(c<='٩'?0x660:0x6f0))).replace(/٫/g,'.');
+  function count(raw) {
+    if (raw.length>32) throw Error('المدخل أطول من المسموح.');
+    const s=normalize(raw);
+    if (!s) return null;
+    if (!/^\d{1,7}$/.test(s)||Number(s)>1000000) throw Error('اكتب عدداً صحيحاً من صفر إلى مليون.');
+    return BigInt(s);
+  }
+  function amount(raw,c) {
+    if (raw.length>32) throw Error('المدخل أطول من المسموح.');
+    const s=normalize(raw);
+    if (!s) return null;
+    if (!validCurrency(c)) throw Error('اختر العملة أولاً.');
+    const d=precision[c], factor=10n**BigInt(d);
+    const m=new RegExp(`^(\\d{1,12})(?:\\.(\\d{1,${d}}))?$`).exec(s);
+    if (!m) throw Error(`اكتب مبلغاً غير سالب من دون فواصل آلاف، حتى ${d} منازل عشرية.`);
+    const n=BigInt(m[1])*factor+BigInt((m[2]||'').padEnd(d,'0'));
+    if (n>99999999999999n*10n**BigInt(d-2)) throw Error('المبلغ يتجاوز السقف 999,999,999,999.99.');
+    return n;
+  }
+  function estimate(c, raw) {
+    if (!validCurrency(c)) return { errors:[{row:null,key:'currency',message:'اختر عملة المقارنة.'}], rows:[] };
+    if (!Array.isArray(raw)||raw.length<2||raw.length>4) return {errors:[{row:null,key:null,message:'قارن بين بديلين وأربعة بدائل.'}], rows:[]};
+    if (!raw.some(r=>[...countFields,...moneyFields].some(k=>hasInput(String(r[k]??''))))) return {errors:[{row:null,key:null,message:'أدخل رقماً واحداً على الأقل للمقارنة.'}],rows:[]};
+    const errors=[];
+    const rows=raw.map((r,row)=>{
+      const v={};
+      for (const key of [...countFields,...moneyFields]) {
+        try { v[key]=countFields.includes(key)?count(String(r[key]??'')):amount(String(r[key]??''),c); }
+        catch (e) { errors.push({row,key,message:e.message});v[key]=null; }
+      }
+      for(const [small,large] of [['replied','sent'],['quoted','sent'],['accepted','sent'],['accepted','quoted']]) {
+        if(v[small]!==null&&v[large]!==null&&v[small]>v[large]) errors.push({row,key:small,message:`لا يمكن أن يتجاوز «${labels[small]}» عدد «${labels[large]}».`});
+      }
+      v.net=[v.gross,v.fees,v.refund].some(n=>n===null)?null:v.gross-v.fees-v.refund;
+      v.rate=v.replied===null||v.sent===null||v.sent===0n?null:(v.replied*20000n+v.sent)/(2n*v.sent);
+      return v;
+    });
+    return {rows:errors.length?[]:rows,errors};
+  }
+  function fixed(n,d,group=true) {
+    if(n===null) return null;
+    const raw=(n<0n?-n:n).toString().padStart(d+1,'0');
+    const whole=d?raw.slice(0,-d):raw;
+    return (n<0n?'−':'')+(group?whole.replace(/\B(?=(\d{3})+(?!\d))/g,','):whole)+(d?'.'+raw.slice(-d):'');
+  }
+  return Object.freeze({precision,moneyFields:Object.freeze(moneyFields),countFields:Object.freeze(countFields),labels,count,amount,estimate,fixed,hasInput});
+})();
+/* CORE:END */
+(() => {
+  'use strict';
+  const {precision,moneyFields,countFields,labels,estimate,fixed,hasInput}=MarketMath;
+  const $=id=>document.getElementById(id);
+  const form=$('form'), variants=$('variants'), currency=$('currency'), status=$('status');
+  const arid=i=>String(i+1).replace(/[1-4]/g,c=>'١٢٣٤'[Number(c)-1]);
+  function newEl(tag,text,cls) {
+    const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
+  }
+  function appendRow() {
+    const i=variants.children.length, card=newEl('fieldset');
+    card.append(newEl('legend','بديل '+arid(i)));
+    for (const [heading,keys] of [['الإرسال والرد',countFields],['السعر والقبض',moneyFields]]) {
+      card.append(newEl('h3',heading)); const g=newEl('div',undefined,keys===moneyFields?'fields money':'fields');
+      for (const key of keys) {
+        const label=newEl('label',labels[key],'field'), input=newEl('input');
+        input.type='text';input.inputMode=countFields.includes(key)?'numeric':'decimal';input.dir='ltr';input.id=`v${i}-${key}`; input.dataset.key=key;
+        input.placeholder='غير مقاس';input.spellcheck=false;label.append(input);g.append(label);
+      }
+      card.append(g);
+    }
+    variants.append(card);return card;
+  }
+  function clearErrors(){
+    $('errors').hidden=true;$('errors').replaceChildren();
+    for(const input of form.querySelectorAll('[aria-invalid]')){input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby');}
+  }
+  function clearResult(msg=''){
+    $('results').hidden=true;$('result-cards').replaceChildren();clearErrors();status.textContent=msg;
+  }
+  function controlState(){
+    $('add').disabled=variants.children.length>=4;$('remove').disabled=variants.children.length<=2;
+    const money=moneyFields.flatMap(k=>Array.from(variants.querySelectorAll(`input[data-key="${k}"]`)));
+    const locked=money.some(n=>hasInput(n.value));
+    currency.disabled=locked&&currency.value!=='';
+    $('demo').disabled=Array.from(variants.querySelectorAll('input')).some(n=>hasInput(n.value));
+    $('currency-note').textContent=currency.disabled?'العملة مثبتة لهذه الأرقام. لتغييرها امسح المبالغ أو امسح النموذج.':'عملة واحدة، بدون تحويل. اخترها قبل إدخال المبالغ.';
+  }
+  function edited(){ const had=!$('results').hidden; clearResult(had?'تغيّرت المدخلات. احسب المقارنة من جديد.':'');controlState(); }
+  function setRows(data){
+    variants.replaceChildren();for(const [i,r] of data.entries()){
+      appendRow();for(const [k,v] of Object.entries(r))$(`v${i}-${k}`).value=v;
+    }
+  }
+  function readRows(){return Array.from(variants.children,card=>Object.fromEntries(Array.from(card.querySelectorAll('input'),n=>[n.dataset.key,n.value])));}
+  function showErrors(errors){
+    const root=$('errors'), list=newEl('ul');root.append(newEl('h2','راجع المدخلات'),list);
+    const fields=[];
+    for(const [i,e] of errors.entries()) {
+      const item=newEl('li',e.row===null?e.message:`بديل ${arid(e.row)}، ${labels[e.key]}: ${e.message}`);item.id=`error-${i}`;list.append(item);
+      const input=e.row===null?$(e.key):$(`v${e.row}-${e.key}`);
+      if(input){input.setAttribute('aria-invalid','true');input.setAttribute('aria-describedby',[input.getAttribute('aria-describedby'),item.id].filter(Boolean).join(' '));fields.push(input);}
+    }
+    root.hidden=false;(fields[0]||$('calculate')).focus();
+  }
+  function resultValue(key,v,c,row){
+    if(v===null){
+      let why=key==='net'?'غير محسوب: مبلغ غير مقاس':key==='rate'?(row.sent===0n?'غير محسوبة: المرسل صفر':'غير محسوبة: عدد غير مقاس'):'غير مقاس';
+      return newEl('span',why,'unknown');
+    }
+    const text=key==='rate'?fixed(v,2)+'%':moneyFields.includes(key)||key==='net'?fixed(v,precision[c])+' '+c:fixed(v,0);
+    const n=newEl('bdi',text);n.dir='ltr';return n;
+  }
+  function showRows(rows,c){
+    const out=document.createDocumentFragment();
+    if(!$('demo-label').hidden)out.append(newEl('p','نتائج المثال الخيالي','eyebrow result-badge'));
+    for(const [i,row] of rows.entries()){
+      const card=newEl('article'), net=newEl('div',undefined,'net'), lines=newEl('dl');
+      card.append(newEl('h3','بديل '+arid(i)),net,lines);net.append(newEl('span',labels.net),resultValue('net',row.net,c,row));
+      for(const k of ['price','sent','replied','rate','quoted','accepted','gross','fees','refund']){
+        const line=newEl('div'), dd=newEl('dd');dd.append(resultValue(k,row[k],c,row));line.append(newEl('dt',labels[k]),dd);lines.append(line);
+      }
+      out.append(card);
+    }
+    $('result-cards').replaceChildren(out);$('results').hidden=false;$('result-title').focus();
+  }
+  form.addEventListener('submit',e=>{
+    e.preventDefault();clearResult();
+    const c=currency.value, {rows,errors}=estimate(c,readRows());
+    if(errors.length)showErrors(errors);
+    else showRows(rows,c);
+  });
+  variants.addEventListener('input',edited);currency.addEventListener('change',edited);
+  $('add').addEventListener('click',()=>{if(variants.children.length<4){const row=appendRow();edited();row.querySelector('input').focus();}});
+  $('remove').addEventListener('click',()=>{if(variants.children.length>2){variants.lastElementChild.remove();edited();$('add').focus();}});
+  $('clear').addEventListener('click',()=>{currency.value='';setRows([{},{}]);$('demo-label').hidden=true;clearResult('انمسح النموذج.');controlState();currency.focus();});
+  $('demo').addEventListener('click',()=>{
+    if($('demo').disabled)return;
+    currency.value='USD';setRows([
+      {sent:'20',replied:'5',quoted:'8',accepted:'2',price:'40',gross:'80',fees:'4',refund:'0'},
+      {sent:'20',replied:'9',quoted:'10',accepted:'3',price:'60',gross:'0',fees:'0'}
+    ]);$('demo-label').hidden=false;clearResult('الأرقام خيالية للتجربة. اضغط احسب المقارنة لمشاهدة النتيجة.');controlState();$('calculate').focus();
+  });
+  setRows([{},{}]);currency.value='';controlState();
+})();
+</script></body></html>

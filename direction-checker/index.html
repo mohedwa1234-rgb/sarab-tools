@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فاحص اتجاه الصفحات | Sarab</title>
+<style>
+:root{color-scheme:light;--sand:#f4efec;--page:#fff;--ink:#251f21;--muted:#585254;--line:#e3ddda;--accent:#0a6256;--accent-bg:#e6f3ed;--error:#a1222b}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font-family:system-ui,'Noto Sans Arabic',sans-serif;font-size:16px;line-height:1.6}
+.shell{max-width:1000px;margin:auto;padding:24px 20px 36px}.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:19px}.brand{font-weight:760;display:flex;align-items:center;gap:9px}.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:white;font-size:19px;line-height:1}.version{font-size:.78rem;color:var(--muted);font-weight:600}.locale{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}
+.panel{background:var(--page);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,32px);margin-top:14px}.hero{padding-block:27px}.eyebrow{font-size:.84rem;font-weight:700;color:var(--accent);margin:0 0 3px}h1,h2{line-height:1.4;margin:0;font-weight:750}h1{font-size:clamp(1.65rem,4vw,2.5rem)}h2{font-size:1.26rem}.sub{margin:.55rem 0 0;color:var(--muted);max-width:65ch}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:15px}.label{font-weight:700;display:block;margin:0 0 5px}.filename{overflow-wrap:anywhere;color:var(--muted);font-size:.88rem;display:block;margin-top:5px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}button,select{font:inherit;min-height:44px;color:var(--ink);background:white;border:1px solid #a69e9b;border-radius:7px;padding:5px 12px}button{font-weight:650;cursor:pointer;text-align:center}.locale button{border:none;padding:4px 12px}.locale button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent);font-weight:750}button.primary{background:var(--accent);border-color:var(--accent);color:white;min-width:120px}button:disabled{cursor:default;opacity:.55}:focus-visible{outline:3px solid #235cbd;outline-offset:3px}select{width:100%;padding-inline-end:24px}.note{font-size:.89rem;margin-top:14px;color:var(--muted)}.error{color:var(--error);font-weight:700}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin:14px 0;gap:8px}.metric{background:#f7f4f0;border-radius:10px;padding:10px 13px;overflow-wrap:anywhere}.metric dt{font-size:.82rem;color:var(--muted)}.metric dd{margin:3px 0 0;color:var(--accent);font-weight:750}.finding-list{margin:0;padding:0;list-style:none}.finding{padding:13px 0;border-top:1px solid var(--line)}.finding:first-child{border-top:0}.finding h3{margin:0 0 4px;font-size:1rem}.finding p{margin:0;color:var(--muted)}.meta{font-size:.78rem;margin:0 0 4px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}code,bdi{unicode-bidi:isolate}code{direction:ltr;display:inline-block}footer{padding:12px 3px;color:var(--muted);font-size:.85rem}[hidden]{display:none!important}
+@media(max-width:530px){.shell{padding:12px 10px 22px}.row{grid-template-columns:1fr;gap:13px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{margin-bottom:10px;gap:6px;flex-wrap:wrap}.brand{gap:5px;font-size:.9rem}.locale button{padding-inline:8px;font-size:.9rem}.panel{border-radius:13px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="bar"><div class="brand"><span class="mark" aria-hidden="true">↔</span><bdi>Sarab</bdi> <bdi class="version">v0.2.0</bdi></div><div class="locale" role="group" id="locale"><button type="button" id="ar" lang="ar" dir="rtl">العربية</button><button type="button" id="en" lang="en" dir="ltr">English</button></div></header>
+<section class="panel hero"><p class="eyebrow" data-key="badge">أداة محلية بلا رفع</p><h1 data-key="title">فاحص اتجاه صفحات HTML</h1><p class="sub" data-key="intro"></p><noscript>فعّل JavaScript لتشغيل الأداة محلياً. Enable JavaScript to run the offline checker.</noscript></section>
+<section class="panel" aria-labelledby="input-title"><h2 id="input-title" data-key="inputTitle"></h2>
+<form id="form"><div class="row"><div><span class="label" data-key="fileLabel"></span><input type="file" id="file" accept=".html,.htm,text/html" hidden><button type="button" id="pick" data-key="pick" aria-describedby="chosen limits"></button><bdi id="chosen" class="filename"></bdi></div>
+<div><label for="target" class="label" data-key="target"></label><select id="target" aria-describedby="target-hint"><option value="rtl" data-key="rtl"></option><option value="ltr" data-key="ltr"></option></select><div id="target-hint" class="filename" data-key="targetHint"></div></div></div>
+<div class="controls"><button id="run" type="submit" class="primary" data-key="run"></button><button id="demo" type="button" data-key="demo"></button><button id="reset" type="button" data-key="reset" disabled></button></div></form>
+<div class="note" id="limits" data-key="limits"></div><div id="status" role="status" aria-live="polite" aria-atomic="true"></div></section>
+<section class="panel" id="report" aria-labelledby="report-title" hidden><h2 data-key="report" id="report-title"></h2><dl class="metrics" id="metrics"></dl><p class="sub" id="result-note"></p><ol class="finding-list" role="list" id="findings"></ol><p class="note" id="omitted" hidden></p></section>
+<footer data-key="footer"></footer>
+</main>
+<script id="engine">
+'use strict';
+// Static declaration scanner. It never creates a document, node, URL or request.
+const ENGINE = (() => {
+  const VERSION='0.2.0', LIMIT=1048576, TAGS=50000, SHOWN=100;
+  const dirs=new Set(['rtl','ltr','auto']);
+  const rawNames=['script','style','textarea','title','iframe','xmp','noembed','noframes','noscript'];
+  const rawClose=new Map(rawNames.map(name=>[name,new RegExp('</'+name+'(?=[\\t\\n\\f />])','gi')]));
+  const error=code=>Object.assign(new Error(code),{code});
+  const ws=c=>c===' '||c==='\t'||c==='\n'||c==='\f';
+  const lower=s=>s.replace(/[A-Z]/g,c=>c.toLowerCase());
+  const tagEnd=c=>c===undefined||c==='>'||c==='/'||ws(c);
+  const attrEnd=c=>tagEnd(c)||c==='=';
+  // Decimal/hex numeric references need no DOM or remote entity resolver.
+  const value=s=>s.replace(/&#(x[\da-f]+|\d+);?/gi,(_,n)=>{
+    const u=n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):parseInt(n,10);
+    return u>0&&u<=0x10ffff&&!(u>=0xd800&&u<=0xdfff)?String.fromCodePoint(u):'\ufffd';
+  });
+  function inspect(buffer,expected){
+    if(expected!=='rtl'&&expected!=='ltr') throw error('TARGET');
+    const bytes=buffer.byteLength;
+    if(bytes>LIMIT) throw error('BYTES');
+    let s;
+    try{s=new TextDecoder('utf-8',{fatal:true}).decode(buffer).replace(/\r\n?/g,'\n');}catch{throw error('UTF8');}
+    let cursor=0,line=1,tags=0,count=0,root=null,templates=0;
+    const findings=[], closeComment=/--!?>/g;
+    const add=(code,at)=>{count++;if(findings.length<SHOWN)findings.push({code,line:at});};
+    // Monotonic scans: count LF only in the range just consumed.
+    const advance=end=>{while(cursor<end){if(s.charCodeAt(cursor++)===10)line++;}};
+    // Skip a declaration/closing tag including quoted >. Missing terminator is not a clean result.
+    function simpleEnd(from){let q='';for(let i=from;i<s.length;i++){const ch=s[i];if(q){if(ch===q)q='';}else if(ch==='"'||ch==="'")q=ch;else if(ch==='>')return i+1;}throw error('PARSE');}
+    while(cursor<s.length){
+      const start=s.indexOf('<',cursor);if(start===-1)break;advance(start);const at=line;
+      if(s.startsWith('<!--',start)){
+        closeComment.lastIndex=start+4;
+        const end=closeComment.exec(s);if(!end)throw error('PARSE');
+        advance(end.index+end[0].length);continue;
+      }
+      if(s.startsWith('<![CDATA[',start)){
+        const end=s.indexOf(']]>',start+9);if(end<0)throw error('PARSE');advance(end+3);continue;
+      }
+      if(s[start+1]==='!'||s[start+1]==='?'){advance(simpleEnd(start+2));continue;}
+      if(s[start+1]==='/'&&/[A-Za-z]/.test(s[start+2]||'')){
+        let p=start+2;while(!tagEnd(s[p]))p++;
+        if(templates&&lower(s.slice(start+2,p))==='template')templates--;
+        advance(simpleEnd(p));continue;
+      }
+      if(!/[A-Za-z]/.test(s[start+1]||'')){advance(start+1);continue;}
+      let p=start+1;while(!tagEnd(s[p]))p++;
+      const name=lower(s.slice(start+1,p));
+      if(++tags>TAGS)throw error('TAGS');
+      let firstDir='',firstLang='',nDir=0,nLang=0,badDir=false,closed=false;
+      while(p<s.length){
+        while(ws(s[p])||s[p]==='/')p++;
+        if(s[p]==='>'){p++;closed=true;break;}
+        if(p>=s.length)break;
+        const begin=p++;while(!attrEnd(s[p]))p++;
+        const key=lower(s.slice(begin,p));while(ws(s[p]))p++;
+        let a=p,b=p;
+        if(s[p]==='='){
+          p++;while(ws(s[p]))p++;
+          if(s[p]==='"'||s[p]==="'"){
+            const q=s[p++];a=p;b=s.indexOf(q,p);if(b<0)throw error('PARSE');p=b+1;
+          }else{a=p;while(p<s.length&&!ws(s[p])&&s[p]!=='>')p++;b=p;}
+        }
+        if(key==='dir'){
+          const d=lower(value(s.slice(a,b)));if(++nDir===1)firstDir=d;if(!dirs.has(d))badDir=true;
+        }else if(key==='lang'&&name==='html'){
+          nLang++;if(nLang===1)firstLang=value(s.slice(a,b)).trim();
+        }
+      }
+      if(!closed)throw error('PARSE');
+      advance(p);
+      if(!templates){
+        if(name==='html'){
+          if(root)add('MULTI_HTML',at);
+          else{
+            root={line:at,dir:nDir===0?'missing':dirs.has(firstDir)?firstDir:'invalid'};
+            if(!firstLang)add('ROOT_LANG',at);
+            if(nDir===0)add('ROOT_DIR_MISSING',at);
+            else if(firstDir!=='auto'&&dirs.has(firstDir)&&firstDir!==expected)add('ROOT_DIR_MISMATCH',at);
+          }
+          if(nLang>1)add('DUP_LANG',at);
+        }
+        if(nDir>1)add('DUP_DIR',at);
+        if(badDir)add('INVALID_DIR',at);
+        if(name==='bdo'&&firstDir!=='rtl'&&firstDir!=='ltr')add('BDO_DIR',at);
+      }
+      if(name==='template')templates++;
+      if(name==='plaintext')break;
+      if(rawClose.has(name)){
+        const seek=rawClose.get(name);seek.lastIndex=p;
+        const match=seek.exec(s);if(!match)throw error('PARSE');advance(simpleEnd(match.index+match[0].length));
+      }
+    }
+    if(!root)add('NO_HTML',null);
+    return {version:VERSION,expected,root,bytes,tags,count,omitted:count-findings.length,findings};
+  }
+  return Object.freeze({inspect,LIMIT});
+})();
+</script>
+<script id="ui">
+'use strict';
+(() => {
+const locales={
+ ar:{badge:'أداة محلية بلا رفع',title:'فاحص اتجاه صفحات HTML',intro:'افحص تصريحات اللغة والاتجاه في ملف واحد. اختر اتجاه الصفحة كما ينبغي أن يكون، واستخدم الأداة بالعربية أو بالإنجليزية.',inputTitle:'إعداد الفحص',fileLabel:'ملف HTML محلي',pick:'اختر ملفاً',none:'ما تم اختيار ملف',demoSelected:'المثال المدمج',target:'اتجاه الصفحة المطلوب',rtl:'من اليمين لليسار (RTL)',ltr:'من اليسار لليمين (LTR)',targetHint:'هذا الاختيار مستقل عن لغة الواجهة والتقرير.',run:'افحص الملف',demo:'جرّب مثالاً',reset:'امسح الملف والنتيجة',limits:'ملف UTF-8 واحد بإذن صاحبه، حتى \u20661 MiB\u2069 و\u206650,000\u2069 وسم افتتاحي. ما بنرفع الملف ولا نحفظه.',footer:'يفحص التصريحات فقط. ما بيعرض الصفحة، وما بيفحص CSS أو JavaScript أو شكل الصفحة أو أمانها.',report:'تقرير الفحص',expected:'الاتجاه المطلوب',declared:'تصريح اتجاه الصفحة',total:'الملاحظات',tags:'الوسوم الافتتاحية',bytes:'حجم الملف (بايت)',locales:'لغة الواجهة والتقرير',auto:'تلقائي (auto)',missing:'غير مصرّح',invalid:'غير صالح',noRoot:'لا وسم جذري',line:'السطر',entire:'الملف',busy:'جارٍ قراءة الملف وفحصه…',ready:'الفحص خلص. التقرير جاهز.',selectFirst:'اختر ملفاً أو جرّب المثال أولاً.',noneFound:'ما ظهرت ملاحظات ضمن القواعد المفحوصة. هذا مش اختبار لعرض الصفحة.',withFindings:'راجع الملاحظات واقتراحات التعديل في الأسطر المحددة.',autoNote:'الاتجاه التلقائي (auto) قيمة صالحة. الفحص ما بيحدد الاتجاه اللي رح يختاره المتصفح.',omitted:n=>`تظهر أول 100 ملاحظة فقط. الملاحظات غير المعروضة: ${n}.`,errors:{BYTES:'الملف فوق حد \u20661 MiB\u2069.',UTF8:'تعذّر قراءة الملف كنص UTF-8 صالح.',TAGS:'الملف فيه أكثر من 50,000 وسم افتتاحي.',PARSE:'في صياغة ما قدر المحلّل يكمّل بعدها. ما طلع تقرير.',READ:'تعذّرت قراءة الملف. جرّب اختياره من جديد.',TARGET:'اختر اتجاهاً صالحاً للصفحة.'}},
+ en:{badge:'Offline tool · no upload',title:'HTML direction checker',intro:'Check the language and direction declarations in one file. Choose the expected page direction and use the tool in Arabic or English.',inputTitle:'Set up your check',fileLabel:'Local HTML file',pick:'Choose a file',none:'No file selected',demoSelected:'Built-in example',target:'Expected page direction',rtl:'Right to left (RTL)',ltr:'Left to right (LTR)',targetHint:'This setting is independent of the interface and report language.',run:'Check file',demo:'Try an example',reset:'Clear file and report',limits:'Use one UTF-8 file with its owner’s permission, up to 1 MiB and 50,000 start tags. The tool does not upload or save it.',footer:'Checks declarations only. It does not display the input page, check CSS or JavaScript, or assess its layout or security.',report:'Check report',expected:'Expected direction',declared:'Declared page direction',total:'Findings',tags:'Start tags',bytes:'File size (bytes)',locales:'Interface and report language',auto:'Automatic (auto)',missing:'Not declared',invalid:'Invalid',noRoot:'No root tag',line:'Line',entire:'File',busy:'Reading and checking the file…',ready:'Check finished. Report ready.',selectFirst:'Choose a file or try the example first.',noneFound:'No findings under these rules. This is not a test of how the page displays.',withFindings:'Review the findings and suggested fixes on the indicated lines.',autoNote:'Automatic (auto) is valid. This check does not determine the direction a browser would choose.',omitted:n=>`Showing the first 100 findings. Findings not shown: ${n}.`,errors:{BYTES:'The file exceeds 1 MiB.',UTF8:'The file is not valid UTF-8.',TAGS:'The file has more than 50,000 start tags.',PARSE:'The checker could not finish parsing this markup. No report was produced.',READ:'The file could not be read. Try choosing it again.',TARGET:'Choose a valid page direction.'}}
+};
+const rules={
+ NO_HTML:[['ما في وسم HTML صريح.','أضف وسم HTML جذري مع lang وdir حسب الصفحة.'],['No explicit HTML tag.','Add an HTML root tag with lang and dir appropriate to the page.']],
+ MULTI_HTML:[['أكثر من وسم HTML افتتاحي.','راجع بنية الملف واترك وسم HTML جذرياً واحداً.'],['More than one HTML start tag.','Review the file structure and keep one HTML root tag.']],
+ ROOT_LANG:[['لغة الصفحة مش مصرّح فيها على وسم HTML الجذري.','أضف lang حسب لغة المحتوى، مثل ar للعربية أو en للإنجليزية.'],['The HTML root tag has no non-empty language declaration.','Set lang to the content language, such as ar for Arabic or en for English.']],
+ ROOT_DIR_MISSING:[['اتجاه الصفحة مش مصرّح فيه على وسم HTML الجذري.','إذا المطلوب اتجاه ثابت، أضف dir بالاتجاه المختار. بعض المتصفحات ممكن تعرض الصفحة من اليسار لليمين افتراضياً.'],['The HTML root tag has no direction declaration.','For a fixed direction, add dir using the expected direction. Browsers may default to left to right.']],
+ ROOT_DIR_MISMATCH:[['الاتجاه المصرّح فيه عكس الاتجاه المطلوب.','إذا الاتجاه المختار صحيح، عدّل dir على وسم HTML الجذري.'],['The declared direction is the opposite of the expected direction.','If the expected direction is correct, update dir on the HTML root tag.']],
+ DUP_LANG:[['خاصية lang مكتوبة أكثر من مرة.','اترك تصريح lang واحداً.'],['The lang attribute appears more than once.','Keep one lang declaration.']],
+ DUP_DIR:[['خاصية dir مكتوبة أكثر من مرة على نفس الوسم.','اترك تصريح dir واحداً.'],['The dir attribute appears more than once on the same tag.','Keep one dir declaration.']],
+ INVALID_DIR:[['قيمة dir مش صالحة.','اختر RTL أو LTR أو auto حسب المحتوى.'],['The dir value is invalid.','Choose rtl, ltr, or auto as appropriate for the content.']],
+ BDO_DIR:[['وسم bdo بلا اتجاه صريح صالح.','إذا قلب الاتجاه مقصود، استخدم RTL أو LTR. للعزل بدل القلب راجع bdi.'],['The bdo tag has no valid explicit direction.','For an intentional override, use rtl or ltr. For isolation rather than override, consider bdi.']]
+};
+const example=['<!doctype html>','<html lang="ar" dir="auto">','<title>Example</title>','<p dir="rtl">مرحباً <bdi>Example 12</bdi></p>','<p dir="ltr">Left to right paragraph</p>','<p dir="sideways">Sample line to review</p>','<bdo>ABC</bdo>','</html>'].join('\n');
+const by=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==null)n.textContent=text;if(cls)n.className=cls;return n;};
+const nativeNumber=(locale,n)=>new Intl.NumberFormat(locale).format(n);
+let locale='ar', report=null, selection=null, status='', pending=0, during=false;
+function metric(label,text,isolated=false){
+  const box=make('div',null,'metric');const dd=make('dd',null);
+  dd.append(isolated?make('bdi',text):document.createTextNode(text));box.append(make('dt',label),dd);return box;
+}
+function render(){
+  const dict=locales[locale], num=n=>nativeNumber(locale,n);
+  document.documentElement.lang=locale;document.documentElement.dir=locale==='ar'?'rtl':'ltr';
+  document.title=dict.title+' | Sarab';by('locale').setAttribute('aria-label',dict.locales);
+  for(const node of document.querySelectorAll('[data-key]'))node.textContent=dict[node.dataset.key];
+  for(const k of ['ar','en'])by(k).setAttribute('aria-pressed',String(k===locale));
+  // The only user-supplied string displayed is the filename, inserted as isolated text.
+  by('chosen').textContent=selection===example?dict.demoSelected:selection?selection.name:dict.none;
+  by('run').disabled=during;by('reset').disabled=!selection&&!report&&!status;
+  const errorText=dict.errors[status];by('status').className=status?(errorText||status==='selectFirst'?'note error':'note'):'';
+  by('status').textContent=errorText||dict[status]||'';
+  by('report').hidden=!report;
+  if(!report){by('metrics').replaceChildren();by('findings').replaceChildren();return;}
+  const facts=report;
+  by('metrics').replaceChildren(metric(dict.expected,dict[facts.expected]),metric(dict.declared,facts.root?dict[facts.root.dir]:dict.noRoot),metric(dict.total,num(facts.count),true),metric(dict.tags,num(facts.tags),true),metric(dict.bytes,num(facts.bytes),true));
+  by('result-note').textContent=(facts.count?dict.withFindings:dict.noneFound)+(facts.root?.dir==='auto'?' '+dict.autoNote:'');
+  const rows=document.createDocumentFragment();
+  for(const finding of facts.findings){
+     const [reason,fix]=rules[finding.code][locale==='ar'?0:1];
+     const li=make('li',null,'finding'), meta=make('div',null,'meta');
+     meta.append(make('span',finding.line===null?dict.entire:`${dict.line} ${num(finding.line)}`),make('code',finding.code));
+     li.append(meta,make('h3',reason),make('p',fix));rows.append(li);
+  }
+  by('findings').replaceChildren(rows);
+  by('omitted').hidden=!facts.omitted;by('omitted').textContent=facts.omitted?dict.omitted(num(facts.omitted)):'';
+}
+function select(item){
+  pending++;selection=item;report=null;status='';during=false;render();
+}
+async function run(){
+  if(!selection){status='selectFirst';render();return;}
+  const nonce=++pending, item=selection, target=by('target').value;
+  report=null;status='busy';during=true;render();
+  try{
+    if(item!==example&&item.size>ENGINE.LIMIT)throw Object.assign(new Error('BYTES'),{code:'BYTES'});
+    const buffer=item===example?new TextEncoder().encode(example):await item.arrayBuffer();
+    if(nonce!==pending)return;
+    report=ENGINE.inspect(buffer,target);status='ready';
+  }catch(e){if(nonce!==pending)return;status=Object.hasOwn(locales.en.errors,e?.code)?e.code:'READ';}
+  if(nonce===pending){during=false;render();}
+}
+by('ar').addEventListener('click',()=>{locale='ar';render();});
+by('en').addEventListener('click',()=>{locale='en';render();});
+by('pick').addEventListener('click',()=>by('file').click());
+by('file').addEventListener('change',()=>{const item=by('file').files[0];if(item)select(item);});
+by('target').addEventListener('change',()=>select(selection));
+by('form').addEventListener('submit',e=>{e.preventDefault();if(!during)run();});
+by('demo').addEventListener('click',()=>{by('file').value='';select(example);run();});
+by('reset').addEventListener('click',()=>{by('file').value='';select(null);by('pick').focus();});
+window.addEventListener('pagehide',()=>{by('file').value='';select(null);});
+render();
+})();
+</script>
+</body>
+</html>

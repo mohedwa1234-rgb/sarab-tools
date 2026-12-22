@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>مولّد توقيع البريد | سراب</title>
+<style>
+:root{--ink:#251f21;--muted:#585254;--paper:#fff;--ground:#f4efec;--rule:#eae9ea;--teal:#1a5649;--wash:#e9f4f0;--error:#982932;font-family:"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--ground)}
+*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;min-width:0} main{max-width:1080px;margin:auto;padding:28px clamp(14px,4vw,44px) 32px}
+.top{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #d9d0cb}.edition{color:var(--teal);font-weight:700;font-size:.85rem}.lang{display:flex;gap:6px;direction:ltr}.intro{padding-block:19px 22px}.intro h1{margin:0 0 4px;font-size:clamp(1.65rem,4.4vw,2.55rem);line-height:1.25;font-weight:750}.intro p,.note,.sub{color:var(--muted);margin:0;line-height:1.6}.intro p{font-size:1rem}
+.workspace{display:grid;gap:16px;align-items:start;grid-template-columns:minmax(0,1fr)}.panel{background:var(--paper);border:1px solid var(--rule);border-radius:18px;padding:clamp(14px,2.7vw,26px);min-width:0}.panel h2{margin:0 0 4px;font-size:1.23rem;line-height:1.4}.sub,.note{font-size:.84rem}.head{margin-bottom:15px}.inputs{display:grid;grid-template-columns:minmax(0,1fr);gap:11px 12px} label,.legend{font-size:.86rem;font-weight:650;display:block;margin-bottom:4px}.field{min-width:0}.field input,textarea{width:100%;border:1px solid #aaa4a6;border-radius:7px;background:#fff;color:var(--ink);font:inherit;min-height:44px;padding:6px 9px}.field input[aria-invalid="true"]{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+.choice{border:0;padding:0;margin:16px 0 12px;min-width:0}.choice legend{padding:0}.actions,.options{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.option{display:flex;gap:6px;align-items:center;border:1px solid #aaa4a6;border-radius:7px;padding:5px 10px;min-height:44px;margin:0;cursor:pointer}.option:has(input:checked){color:var(--teal);background:var(--wash);border-color:var(--teal)}.option input{accent-color:var(--teal);margin:0;width:16px;height:16px}.option:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+button,summary{font:inherit;font-size:.86rem;font-weight:650;min-height:44px;padding:6px 11px;cursor:pointer;border-radius:7px;color:var(--ink)}button{border:1px solid #aaa4a6;background:#fff}button[aria-pressed="true"]{background:var(--wash);border-color:var(--teal);color:var(--teal)}button.primary{background:var(--teal);border-color:var(--teal);color:#fff}button[disabled]{cursor:not-allowed;background:#ece8e6;color:#645d5f;border-color:#c7c0c2}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.stage{background:var(--wash);border-radius:10px;padding:15px;margin-block:13px 15px;min-height:170px;display:grid;align-items:center}.signature{background:#fff;border-radius:6px;border:1px solid #dce9e4;border-inline-start:4px solid var(--teal);padding:12px;min-width:0;overflow-wrap:anywhere;font:15px/1.45 Arial,sans-serif}.signature[dir=rtl]{text-align:right}.signature[dir=ltr]{text-align:left}.signature bdi{display:block;margin:0}.signature bdi:first-child{font-weight:700;color:var(--teal);font-size:18px;margin-bottom:3px}.stage .note{padding:6px}.copy-area .actions{margin-bottom:7px}.feed{min-height:1.6em;margin:2px 0;font-size:.84rem;color:var(--teal);font-weight:650}.error{min-height:1.4em;margin:9px 0 0;color:var(--error);font-size:.84rem;font-weight:650}.error:empty{display:none}
+.output{border-top:1px solid var(--rule);margin-top:7px}.output summary{display:list-item;padding-inline:2px}.output label{margin-block:9px 4px}.output textarea{display:block;resize:vertical;min-height:70px;white-space:pre-wrap;overflow-wrap:anywhere}#source{font-family:ui-monospace,Consolas,monospace;font-size:.78rem}.foot{margin-top:17px}.foot p{margin:0}.help-limit{margin-top:9px}.noscript{padding:10px;background:#fff;color:var(--error)}
+@media(min-width:550px){.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}} @media(min-width:800px){main{padding-top:34px}.workspace{grid-template-columns:minmax(0,1.11fr) minmax(0,.89fr)}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><span class="edition" data-i="brand">سراب / أدوات العمل</span><div class="lang" role="group" aria-label="لغة الواجهة" id="language"><button type="button" id="ar" lang="ar" dir="rtl" aria-pressed="true">العربية</button><button type="button" id="en" lang="en" aria-pressed="false">English</button></div></header>
+<div class="intro"><h1 data-i="title">مولّد توقيع البريد</h1><p data-i="tag">صمّم توقيعك وعاينه بالعربية أو الإنجليزية، من دون حساب أو رفع بيانات.</p></div>
+<noscript><p class="noscript">يلزم تفعيل JavaScript محلياً. This local tool needs JavaScript enabled.</p></noscript>
+<div class="workspace">
+<section class="panel" aria-labelledby="inputs-title">
+<div class="head"><h2 id="inputs-title" data-i="detailsTitle">١. بيانات التوقيع</h2><p class="sub" id="limit" data-i="limit">كل حقل اختياري، بحدّ ١٢٠ وحدة نصية. الحقول الفارغة لا تظهر.</p></div>
+<div class="inputs">
+<div class="field"><label for="name" data-i="name">الاسم</label><input id="name" dir="auto" autocomplete="off" aria-describedby="limit" spellcheck="false"></div>
+<div class="field"><label for="role" data-i="role">المسمّى الوظيفي</label><input id="role" dir="auto" autocomplete="off" aria-describedby="limit" spellcheck="false"></div>
+<div class="field"><label for="org" data-i="org">اسم الجهة</label><input id="org" dir="auto" autocomplete="off" aria-describedby="limit" spellcheck="false"></div>
+<div class="field"><label for="email" data-i="email">البريد الإلكتروني</label><input id="email" dir="ltr" inputmode="email" autocomplete="off" aria-describedby="limit" spellcheck="false"></div>
+<div class="field"><label for="phone" data-i="phone">الهاتف</label><input id="phone" dir="ltr" inputmode="tel" autocomplete="off" aria-describedby="limit" spellcheck="false"></div>
+<div class="field"><label for="site" data-i="site">عنوان الموقع</label><input id="site" dir="ltr" inputmode="url" autocomplete="off" aria-describedby="limit" spellcheck="false"></div>
+</div>
+<fieldset class="choice"><legend class="legend" data-i="direction">اتجاه التوقيع، مستقل عن لغة الواجهة</legend><div class="options"><label class="option"><input type="radio" name="direction" id="rtl" value="rtl" checked><span data-i="rtl">عربي · من اليمين لليسار</span></label><label class="option"><input type="radio" name="direction" id="ltr" value="ltr"><span data-i="ltr">إنجليزي · من اليسار لليمين</span></label></div></fieldset>
+<div class="actions"><button type="button" id="sample" data-i="sample">جرّب مثالاً</button><button type="button" id="clear" data-i="clear">مسح الحقول</button></div>
+<p class="error" id="error" role="alert"></p>
+</section>
+<section class="panel" aria-labelledby="preview-title">
+<div class="head"><h2 id="preview-title" data-i="previewTitle">٢. المعاينة والنسخ</h2><p class="sub" data-i="previewHint">المعاينة محلية. قد يختلف الشكل داخل برنامج البريد.</p></div>
+<div class="stage"><p class="note" id="empty" data-i="empty">التوقيع بيظهر هون لما تعبّي أي حقل.</p><div class="signature" id="preview" hidden></div></div>
+<div class="copy-area"><div class="actions"><button type="button" class="primary" id="copy-text" data-i="copyText" disabled>نسخ النص</button><button type="button" id="copy-html" data-i="copyHtml" disabled>نسخ كود HTML</button></div><p class="note" data-i="copyHint">انسخ النص لأي محرّر. كود HTML مصدرٌ للنسخ في محرّر يقبل الشفرة، لا تنسيق جاهز للصق.</p><p class="feed" id="status" role="status"></p></div>
+<details class="output" id="outputs" hidden><summary data-i="manual">عرض النص والكود للنسخ اليدوي</summary><label for="plain" data-i="textSource">النص العادي</label><textarea id="plain" rows="4" readonly autocomplete="off"></textarea><label for="source" data-i="htmlSource">كود HTML</label><textarea id="source" dir="ltr" rows="4" readonly autocomplete="off"></textarea></details>
+</section>
+</div>
+<footer class="foot"><p class="note" data-i="foot">الصفحة لا تحفظ المدخلات ولا ترسلها. العناوين تُصدّر كنص فقط؛ برنامج البريد قد يحوّلها إلى روابط.</p></footer>
+</main>
+<script>
+(() => {
+'use strict';
+const MAX = 120;
+const words = {
+ ar:{brand:'سراب / أدوات العمل',language:'لغة الواجهة',title:'مولّد توقيع البريد',tag:'صمّم توقيعك وعاينه بالعربية أو الإنجليزية، من دون حساب أو رفع بيانات.',detailsTitle:'١. بيانات التوقيع',limit:'كل حقل اختياري، بحدّ ١٢٠ وحدة نصية. الحقول الفارغة لا تظهر.',name:'الاسم',role:'المسمّى الوظيفي',org:'اسم الجهة',email:'البريد الإلكتروني',phone:'الهاتف',site:'عنوان الموقع',direction:'اتجاه التوقيع، مستقل عن لغة الواجهة',rtl:'عربي · من اليمين لليسار',ltr:'إنجليزي · من اليسار لليمين',sample:'جرّب مثالاً',clear:'مسح الحقول',previewTitle:'٢. المعاينة والنسخ',previewHint:'المعاينة محلية. قد يختلف الشكل داخل برنامج البريد.',empty:'التوقيع بيظهر هون لما تعبّي أي حقل.',copyText:'نسخ النص',copyHtml:'نسخ كود HTML',copyHint:'انسخ النص لأي محرّر. كود HTML مصدرٌ للنسخ في محرّر يقبل الشفرة، لا تنسيق جاهز للصق.',manual:'عرض النص والكود للنسخ اليدوي',textSource:'النص العادي',htmlSource:'كود HTML',foot:'الصفحة لا تحفظ المدخلات ولا ترسلها. العناوين تُصدّر كنص فقط؛ برنامج البريد قد يحوّلها إلى روابط.',tooLong:'اختصر الحقول المحدّدة إلى ١٢٠ وحدة نصية أو أقل لاستعادة المعاينة والنسخ.',copied:'تم النسخ.',fallback:'النسخ التلقائي غير متاح. حدّدت النص للنسخ اليدوي.'},
+ en:{brand:'SARAB / WORK TOOLS',language:'Interface language',title:'Email signature builder',tag:'Create and preview a signature in Arabic or English. No account or upload.',detailsTitle:'1. Signature details',limit:'Each field is optional and limited to 120 text units. Blank fields are left out.',name:'Name',role:'Job title',org:'Organization',email:'Email address',phone:'Phone',site:'Website address',direction:'Signature direction, separate from interface language',rtl:'Arabic · right to left',ltr:'English · left to right',sample:'Try a sample',clear:'Clear fields',previewTitle:'2. Preview and copy',previewHint:'This is a local preview. It may look different in an email app.',empty:'Fill in any field to see your signature.',copyText:'Copy text',copyHtml:'Copy HTML source',copyHint:'Plain text works in any editor. Copy HTML source only into an editor that accepts code. It does not copy rich formatting.',manual:'Show text and HTML for manual copying',textSource:'Plain text',htmlSource:'HTML source',foot:'This page does not save or send your entries. Addresses export as text; an email app may turn them into links.',tooLong:'Shorten the marked fields to 120 text units or fewer to preview and copy.',copied:'Copied.',fallback:'Automatic copy is unavailable. The text is selected for manual copying.'}
+};
+const sample = {
+ rtl:['اسم تجريبي','مسمّى وظيفي تجريبي','جهة تجريبية','sample@example.invalid','','example.invalid'],
+ ltr:['Sample Name','Sample Job Title','Example Organization','sample@example.invalid','','example.invalid']
+};
+const $ = id => document.getElementById(id);
+const keys = ['name','role','org','email','phone','site'];
+const fields = keys.map($);
+const preview = $('preview'), plain = $('plain'), source = $('source'), outputs = $('outputs');
+let lang = 'ar', revision = 0, copySequence = 0;
+const entities = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
+const escape = s => s.replace(/[&<>"']/g, c => entities[c]);
+// Remove control characters and direction overrides; ordinary Arabic joining is preserved.
+const clean = s => s.replace(/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u2028-\u202e\u2066-\u2069]/g,'').trim();
+const getDir = () => $('rtl').checked ? 'rtl' : 'ltr';
+function assemble(raw, dir){
+ if(raw.some(v => v.length > MAX)) return null;
+ const rows = raw.map((t,i) => ({text:clean(t), direction:i<3?'auto':'ltr'})).filter(x => x.text);
+ if (!rows.length) return {rows, plain:'', html:''};
+ const side = dir==='rtl'?'right':'left';
+ const locale = dir==='rtl'?'ar':'en';
+ const content = rows.map(({text,direction}, i) => `<div dir="${direction}" style="margin:0;text-align:${side};overflow-wrap:anywhere;${i===0?'color:#1a5649;font-weight:bold;font-size:18px;':''}">${escape(text)}</div>`).join('\n');
+ const html = `<div lang="${locale}" dir="${dir}" style="border-${side}:4px solid #1a5649;padding:8px 12px;color:#251f21;font-family:Arial,sans-serif;font-size:15px;line-height:1.45;text-align:${side}">\n${content}\n</div>`;
+ return {rows,plain:rows.map(x => x.text).join('\n'),html};
+}
+function update(){
+ revision++;
+ const raw = fields.map(f => f.value);
+ const dir = getDir();
+ const signature = assemble(raw,dir);
+ const ready = Boolean(signature?.rows.length);
+ $('sample').disabled = raw.some(v => v.length);
+ const t = words[lang];
+ fields.forEach((f,i) => {
+   if(raw[i].length > MAX){f.setAttribute('aria-invalid','true');f.setAttribute('aria-describedby','limit error');}
+   else {f.removeAttribute('aria-invalid');f.setAttribute('aria-describedby','limit');}
+ });
+ const error = signature===null ? t.tooLong : '';
+ if($('error').textContent !== error) $('error').textContent = error;
+ $('status').textContent = '';
+ preview.replaceChildren();
+ preview.dir = plain.dir = dir;
+ preview.lang = plain.lang = dir==='rtl'?'ar':'en';
+ if(ready) for(const row of signature.rows){
+  const el = document.createElement('bdi'); el.dir=row.direction; el.textContent=row.text; preview.append(el);
+ }
+ preview.hidden=!ready;
+ $('empty').hidden=ready || signature===null;
+ plain.value=signature?.plain ?? '';
+ source.value=signature?.html ?? '';
+ if(!ready) outputs.open=false;
+ outputs.hidden=$('copy-text').disabled=$('copy-html').disabled=!ready;
+}
+function changeLanguage(next){
+ lang=next;
+ const t=words[lang];
+ document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.title=t.title+(lang==='ar'?' | سراب':' | Sarab');
+ document.querySelectorAll('[data-i]').forEach(el => {el.textContent=t[el.dataset.i];});
+ $('language').setAttribute('aria-label',t.language);
+ $('ar').setAttribute('aria-pressed',String(lang==='ar'));
+ $('en').setAttribute('aria-pressed',String(lang==='en'));
+ update();
+}
+async function copyFrom(event, control){
+ if(!event.isTrusted || !control.value || outputs.hidden) return;
+ const stamp=revision, sequence=++copySequence;
+ const current=()=>stamp===revision && sequence===copySequence;
+ try {
+   await navigator.clipboard.writeText(control.value);
+   if(current()) $('status').textContent=words[lang].copied;
+ } catch {
+   if(!current()) return;
+   outputs.open=true;
+   control.focus(); control.select();
+   $('status').textContent=words[lang].fallback;
+ }
+}
+function reset(){ fields.forEach(el=>{el.value='';});update(); }
+fields.forEach(el=>el.addEventListener('input',update));
+['rtl','ltr'].forEach(dir=>$(dir).addEventListener('change',update));
+['ar','en'].forEach(locale=>$(locale).addEventListener('click',()=>changeLanguage(locale)));
+$('sample').addEventListener('click',()=>{fields.forEach((el,i)=>{el.value=sample[getDir()][i];});update();});
+$('clear').addEventListener('click',reset);
+$('copy-text').addEventListener('click',event=>copyFrom(event,plain));
+$('copy-html').addEventListener('click',event=>copyFrom(event,source));
+window.addEventListener('pagehide',reset);
+reset();
+})();
+</script>
+</body>
+</html>
