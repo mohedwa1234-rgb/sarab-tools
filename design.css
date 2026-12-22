@@ -1,0 +1,5 @@
+:root{--ink:#14201c;--paper:#f7f3ea;--accent:#c4502b;--radius:14px;--font:"Segoe UI",Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.8}
+main{max-width:720px;margin:auto;padding:48px 20px}h1{font-size:2.4rem;margin:0 0 8px}p{font-size:1.05rem;opacity:.85}
+a.card{display:block;background:#fff;border:1px solid #e3dccb;border-radius:var(--radius);padding:20px;margin:16px 0;color:var(--ink);text-decoration:none}
+a.card b{color:var(--accent);font-size:1.2rem}
